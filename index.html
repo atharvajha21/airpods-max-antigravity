@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirPods Max - Silence, perfected.</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'San Francisco', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        background: '#000000', // Adjusted to pure black to match typical render backgrounds, fallback to #050505 in CSS if needed
+                        surface: '#0A0A0C',
+                        accent: {
+                            primary: '#0050FF',
+                            secondary: '#00D6FF',
+                        }
+                    },
+                    letterSpacing: {
+                        tightest: '-.04em',
+                        tighter: '-.02em',
+                        tight: '-.01em',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-background text-white antialiased overflow-x-hidden selection:bg-accent-primary selection:text-white">
+
+    <!-- Global Subtle Ambient Glow -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[80vw] h-[80vh] rounded-full bg-[#050815] opacity-50 blur-[120px]"></div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-700 opacity-0 translate-y-[-10px] bg-black/60 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-12 flex items-center justify-between">
+            <div class="text-sm font-medium tracking-tight text-white/90 cursor-pointer">
+                AirPods Max
+            </div>
+            <div class="hidden md:flex space-x-8 text-xs font-medium text-white/60">
+                <a href="#overview" class="hover:text-white transition-colors duration-300">Overview</a>
+                <a href="#technology" class="hover:text-white transition-colors duration-300">Technology</a>
+                <a href="#noise-cancelling" class="hover:text-white transition-colors duration-300">Noise Cancelling</a>
+                <a href="#specs" class="hover:text-white transition-colors duration-300">Specs</a>
+            </div>
+            <div>
+                <a href="#buy" class="text-xs font-semibold px-4 py-1.5 rounded-full bg-white text-black hover:bg-gray-200 transition-all duration-300">
+                    Buy
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Pinned Canvas Section -->
+    <div class="fixed inset-0 z-0 pointer-events-none w-full h-full flex items-center justify-center">
+        <!-- Optional edge blur to ensure perfect blending -->
+        <div class="absolute inset-0 z-10 pointer-events-none" style="box-shadow: inset 0 0 100px 50px rgba(0,0,0,1);"></div>
+        <canvas id="product-canvas" class="w-full h-full max-w-full object-cover"></canvas>
+    </div>
+
+    <!-- Scroll Narrative Container (creates the scroll height) -->
+    <div class="relative z-10 w-full h-[400vh]" id="scroll-container">
+        
+        <!-- Hero / Intro (0 - 15%) -->
+        <section class="story-section min-h-[100vh] flex flex-col items-center justify-center pt-[10vh]" id="overview">
+            <div class="text-center translate-y-[-5vh]">
+                <h1 class="text-6xl md:text-8xl font-bold tracking-tighter mb-4 glow-text bg-clip-text text-transparent bg-gradient-to-b from-white to-white/70">
+                    AirPods Max
+                </h1>
+                <p class="text-xl md:text-3xl font-medium tracking-tight text-white/80 mb-2">
+                    Silence, perfected.
+                </p>
+                <p class="text-sm md:text-base text-white/50 max-w-lg mx-auto">
+                    Flagship wireless noise cancelling, re-engineered for a world that never stops.
+                </p>
+            </div>
+        </section>
+
+        <!-- Engineering Reveal (15 - 40%) -->
+        <section class="story-section min-h-[100vh] flex items-center" id="technology">
+            <div class="max-w-7xl mx-auto px-6 w-full flex justify-start">
+                <div class="max-w-md">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70">
+                        Precision-engineered<br>for silence.
+                    </h2>
+                    <p class="text-lg text-white/60 mb-4 leading-relaxed">
+                        Custom drivers, sealed acoustic chambers, and optimized airflow deliver studio-grade clarity.
+                    </p>
+                    <p class="text-lg text-white/60 leading-relaxed">
+                        Every component is tuned for balance, power, and comfort—hour after hour.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Noise Cancelling (40 - 65%) -->
+        <section class="story-section min-h-[100vh] flex items-center" id="noise-cancelling">
+            <div class="max-w-7xl mx-auto px-6 w-full flex justify-end text-right">
+                <div class="max-w-md">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-l from-white to-white/70">
+                        Adaptive noise cancelling,<br>redefined.
+                    </h2>
+                    <ul class="space-y-4 text-lg text-white/60">
+                        <li class="flex items-center justify-end">
+                            <span class="mr-3">Multi-microphone array listens in every direction.</span>
+                            <div class="w-1.5 h-1.5 rounded-full bg-accent-secondary shadow-[0_0_8px_rgba(0,214,255,0.8)]"></div>
+                        </li>
+                        <li class="flex items-center justify-end">
+                            <span class="mr-3">Real-time noise analysis adapts to your environment.</span>
+                            <div class="w-1.5 h-1.5 rounded-full bg-accent-secondary shadow-[0_0_8px_rgba(0,214,255,0.8)]"></div>
+                        </li>
+                        <li class="flex items-center justify-end">
+                            <span class="mr-3">Your music stays pure—planes, trains, and crowds fade away.</span>
+                            <div class="w-1.5 h-1.5 rounded-full bg-accent-secondary shadow-[0_0_8px_rgba(0,214,255,0.8)]"></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sound & Upscaling (65 - 85%) -->
+        <section class="story-section min-h-[100vh] flex items-end pb-[20vh]" id="section-3">
+            <div class="max-w-7xl mx-auto px-6 w-full">
+                <div class="max-w-lg">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70">
+                        Immersive,<br>lifelike sound.
+                    </h2>
+                    <p class="text-lg text-white/60 mb-4 leading-relaxed">
+                        High-performance drivers unlock detail, depth, and texture in every track.
+                    </p>
+                    <p class="text-lg text-white/60 leading-relaxed">
+                        Computational audio restores clarity to compressed audio, so every note feels alive.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reassembly & CTA (85 - 100%) -->
+        <section class="story-section min-h-[100vh] flex flex-col items-center justify-center bg-gradient-to-t from-black via-transparent to-transparent" id="buy">
+            <div class="text-center mt-[30vh]">
+                <h2 class="text-5xl md:text-7xl font-bold tracking-tighter mb-4 text-white">
+                    Hear everything.<br>Feel nothing else.
+                </h2>
+                <p class="text-xl md:text-2xl font-medium tracking-tight text-white/70 mb-10">
+                    AirPods Max. Designed for focus, crafted for comfort.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                    <a href="#buy" class="px-8 py-4 rounded-full bg-white text-black font-semibold text-lg hover:bg-gray-200 transition-colors duration-300">
+                        Buy AirPods Max
+                    </a>
+                    <a href="#" class="text-white/60 hover:text-white font-medium flex items-center group transition-colors duration-300">
+                        See full specs
+                        <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+                
+                <p class="text-xs text-white/40 mt-12 mb-[10vh]">
+                    Engineered for airports, offices, and everything in between.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Specifications & Details -->
+    <div class="relative z-20 w-full bg-[#0A0A0C] border-t border-white/10 pt-20 pb-32" id="specs">
+        <div class="max-w-7xl mx-auto px-6">
+            <h3 class="text-3xl md:text-5xl font-bold tracking-tight mb-16 text-center text-white/90">
+                Specifications
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Tech Specs -->
+                <div class="story-section transform translate-y-[30px] opacity-0 transition-all duration-700 ease-out">
+                    <div class="w-10 h-10 mb-6 rounded-full bg-white/5 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-4 text-white">Audio Technology</h4>
+                    <ul class="space-y-3 text-white/60">
+                        <li>Apple-designed dynamic driver</li>
+                        <li>Active Noise Cancellation</li>
+                        <li>Transparency mode</li>
+                        <li>Personalized Spatial Audio</li>
+                        <li>Adaptive EQ</li>
+                    </ul>
+                </div>
+                
+                <!-- Battery -->
+                <div class="story-section transform translate-y-[30px] opacity-0 transition-all duration-700 ease-out delay-100">
+                    <div class="w-10 h-10 mb-6 rounded-full bg-white/5 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-4 text-white">Battery</h4>
+                    <ul class="space-y-3 text-white/60">
+                        <li>Up to 20 hours of listening time</li>
+                        <li>Up to 20 hours of movie playback</li>
+                        <li>5 minutes charge for 1.5 hours</li>
+                        <li>Stored via Smart Case to preserve charge</li>
+                    </ul>
+                </div>
+                
+                <!-- Connectivity -->
+                <div class="story-section transform translate-y-[30px] opacity-0 transition-all duration-700 ease-out delay-200">
+                    <div class="w-10 h-10 mb-6 rounded-full bg-white/5 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.906 14.142 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-4 text-white">Connectivity</h4>
+                    <ul class="space-y-3 text-white/60">
+                        <li>Bluetooth 5.0</li>
+                        <li>Apple H1 headphone chip</li>
+                        <li>Seamless auto-switching</li>
+                        <li>Audio Sharing</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-20 pt-8 border-t border-white/10 text-center">
+                <p class="text-sm text-white/40">&copy; 2026 Apple Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
